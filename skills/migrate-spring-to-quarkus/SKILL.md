@@ -15,7 +15,8 @@ Modular, gate-driven migration of Spring Boot applications to Quarkus.
 
 ## Critical Rules
 
-- **Never delete code you cannot migrate.** If you cannot fully migrate a piece of code, leave the original in place with a `// TODO: Migration required — <reason>` comment explaining what needs to change and why. This applies to:
+- **Always attempt migration first.** For every Spring pattern encountered, try to convert it using the mappings in the relevant module. Never add a `// TODO` as a shortcut — it is a last resort, not a default.
+- **Never delete code you cannot migrate.** If you have genuinely attempted and cannot find a Quarkus equivalent, leave the original code in place with a `// TODO: Migration required — <reason>` comment explaining what needs to change and why. This applies to:
     - Methods, classes, or annotations you don't know how to convert
     - Spring-specific patterns without a clear Quarkus equivalent
     - Configuration or wiring code whose purpose is unclear
